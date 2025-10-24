@@ -1,0 +1,408 @@
+@font-face {
+    font-family: 'Roboto';
+    src: url(/Testasso/roboto/Roboto-Regular.ttf);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --red: #d10000;
+    --white: #ffffff;
+    --lightgrey: #f4f4f4;
+    --black: #111111;
+    --darkgrey: #2c2c2c;
+    --blue: #0000d6;
+    --purple: #5f0085;
+}
+
+body{
+    color: var(--white);
+    font-family: 'Roboto';
+}
+
+header{
+    height: 15vh;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background-color: var(--darkgrey);
+    border-bottom: 5px solid var(--blue);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+header ul{
+    list-style: none;
+    display: flex;
+    gap: 5px;
+}
+
+header ul a{
+    text-decoration: none;
+    color: var(--white);
+    padding: 10px;
+    transition: .5s ease;
+    border-radius: 10px;
+}
+
+header ul a:hover{
+    background-color: var(--lightgrey);
+    color: var(--blue);
+}
+
+header img{
+    height: 100%;
+}
+
+#sec1{
+    height: 100vh;
+    background: 
+    linear-gradient(to right, #000000, #000000e3, #0000004a),
+    linear-gradient(to top, #000000, #00000005, #00000008), 
+    url(/Testasso/img/por_do_sol.jpg) right / contain;
+    padding: 10% 5%;
+}
+
+#sec1 h1{
+    overflow: hidden;
+    text-wrap: nowrap;
+    animation: writing 10s steps(33) infinite, typing .7s infinite;
+}
+
+#sec1 p{
+    margin-top: 2em;
+    width: 60%;
+    text-align: justify;
+}
+
+@keyframes writing {
+    0%{
+        width: 0ch;
+    }
+    35%{
+        width: 26ch;
+    }
+    80%{
+        width: 26ch;
+    }
+    95%{
+        width: 0ch;
+    }
+    100%{
+        width: 0ch;
+    }
+}
+
+@keyframes typing {
+    0%{
+        border-right: 4px solid var(--white);
+    }
+    50%{
+        border-right: 4px solid var(--white);
+    }
+    100%{
+        border-right: none;
+    }
+}
+
+#sec2{
+    height: 120vh;
+    background: 
+    linear-gradient(to top, #00000080), 
+    linear-gradient(to bottom, #000000, #0000006f, #00000004), 
+    linear-gradient(to top, #000000, #00000022, #00000003), 
+    url(/Testasso/img/lago_montanha.jpg) center / cover no-repeat;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sec2 h1{
+    position: relative;
+    cursor: pointer;
+}
+
+#sec2 h1::after{
+    content: '';
+    width: 0;
+    height: 2px;
+    background-color: var(--white);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: 1s ease;
+}
+
+#sec2 h1:hover::after{width: 100%;}
+
+#sec3{
+    height: 100vh;
+    background: 
+    linear-gradient(to bottom, #000000, #0000004e, #00000003), 
+    linear-gradient(to top, var(--white), #ffffff3a, #ffffff03), 
+    url(/Testasso/img/cubo.gif) center no-repeat, 
+    url(/Testasso/img/background.jpg) center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+}
+
+.text{
+    height: 80%;
+    width: 40%;
+    position: relative;
+}
+
+.text h1{
+    position: absolute;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    transform: rotate(-30deg) skewX(30deg);
+    color: var(--white);
+    background-color: var(--blue);
+    letter-spacing: 3px;
+    left: 26.5%;
+    bottom: 53.5%;
+    width: 46.5%;
+    height: 46.5%;
+}
+
+.text p{
+    position: absolute;
+    transform: skewY(-30deg);
+    width: 40%;
+    height: 53%;
+    padding: 2%;
+    text-align: justify;
+    bottom: 10%;
+    right: 9.7%;
+    background-color: var(--red);
+}
+
+.text :nth-child(2){
+    transform: skewY(30deg);
+    left: 9.5%;
+    color: var(--black);
+    background-color: var(--white);
+}
+
+#sec4{
+    height: 150vh;
+    padding: 5%;
+    text-align: center;
+    color: var(--black);
+    background: 
+    linear-gradient(to top, var(--purple), var(--white), var(--white), var(--white));
+}
+
+#sec4 h1{
+    margin-bottom: 20px;
+}
+
+.container{
+    width: 100%;
+    height: 47.5%;
+    padding: 2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 5px solid grey;
+    border-radius: 20px;
+    background-color: var(--lightgrey);
+}
+
+.carrosselcontainer{
+    position: relative;
+    overflow: hidden;
+    height: 95%;
+    border: 2px solid var(--black);
+    width: 40%;
+}
+
+.carrossel{
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    width: 300%;
+    animation: carrossel 15s infinite;
+}
+
+#carrossel2{animation: carrossel 15s infinite 2s;}
+
+#sec4text{
+    width: 50%;
+    text-align: justify;
+}
+
+#sec4 img{
+    height: 100%;
+    width: 33.3%;
+}
+
+@keyframes carrossel {
+    0%{ left: 0%; }
+    31%{ left: 0%; }
+    33%{ left: -100%; }
+    64%{ left: -100%; }
+    66%{ left: -200%; }
+    98%{ left: -200%; }
+    100%{ left: 0%; }
+}
+
+#sec5{
+    height: 150vh;
+    padding: 0 5%;
+    text-align: center;
+    background-color: var(--purple);
+}
+
+#sec5grid{
+    height: 90%;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+    "borda verticalA"
+    "waves horizontalA"
+    ;
+    gap: 10px;
+}
+
+.bordaAnimation{
+    grid-area: borda;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bordaAnimation h1{
+    background-color: var(--black);
+    padding: 10% 5%;
+    border: 5px solid;
+    animation: borda 5s linear infinite;
+}
+
+@keyframes borda {
+    0%{
+        border-image: linear-gradient(to top, var(--white), var(--blue)) 1;
+    }
+    25%{
+        border-image: linear-gradient(to right, var(--white), var(--blue)) 1;
+    }
+    50%{
+        border-image: linear-gradient(to bottom, var(--white), var(--blue)) 1;
+    }
+    75%{
+        border-image: linear-gradient(to left, var(--white), var(--blue)) 1;
+    }
+    100%{
+        border-image: linear-gradient(to top, var(--white), var(--blue)) 1;
+    }
+}
+
+.verticalAnimation{
+    grid-area: verticalA;
+    display: flex;
+    justify-content: center;
+}
+
+.bola{
+    height: 225px;
+    width: 225px;
+    text-shadow: 0 0 10px var(--black);
+    background: url(/Testasso/img/gato_gordo2.jpg) center/cover no-repeat;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: verticalAnimation 2s ease-in-out infinite alternate, rotacion 4s infinite linear;
+}
+
+@keyframes verticalAnimation {
+    0%{
+        top: 0;
+    }
+    100%{
+        top: 37%;
+    }
+}
+
+@keyframes rotacion {
+    0%{rotate: 0deg;}
+    100%{rotate: 360deg;}
+}
+
+.horizontalAnimation{
+    grid-area: horizontalA;
+    display: flex;
+    align-items: center;
+}
+
+.bola2{
+    height: 225px;
+    width: 225px;
+    text-shadow: 0 0 10px var(--black);
+    background: url(/Testasso/img/gato_gordo3.webp) center/cover no-repeat;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: horizontalAnimation 2s ease-in-out infinite alternate, rotacion 4s infinite linear;
+}
+
+@keyframes horizontalAnimation {
+    0%{
+        right: 0;
+    }
+    100%{
+        right: -60%;
+    }
+}
+
+.wavesAnimation{
+    grid-area: waves;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.wavesAnimation span{
+    background-color: var(--red);
+    height: 100%;
+    width: 5px;
+    border-radius: 2px;
+    animation: wave 5s linear alternate infinite;
+}
+
+.wavesAnimation :nth-child(2){animation-delay: 1s;}
+.wavesAnimation :nth-child(3){animation-delay: 2s;}
+.wavesAnimation :nth-child(4){animation-delay: 3s;}
+.wavesAnimation :nth-child(5){animation-delay: 4s;}
+.wavesAnimation :nth-child(6){animation-delay: 5s;}
+.wavesAnimation :nth-child(7){animation-delay: 6s;}
+.wavesAnimation :nth-child(8){animation-delay: 7s;}
+.wavesAnimation :nth-child(9){animation-delay: 8s;}
+.wavesAnimation :nth-child(10){animation-delay: 9s;}
+
+@keyframes wave {
+    0%{
+        height: 100%;
+    }
+    100%{
+        height: 25%;
+    }
+}
